@@ -77,4 +77,6 @@ This command operates in almost exactly the same way as the `/bug report` comman
 Not much to it.  
   
 ### /bug reload
-Again, not much to this command. It will allow anyone with the permission **tuxbugs.reload** to reload all configuration files. There is no special syntax.
+Again, not much to this command. It will allow anyone with the permission **tuxbugs.reload** to reload all configuration files. There is no special syntax.  
+  
+That's about it for the commands. If you want an example of how I set up my permissions for PermissionsEx, click [[here|Permissions]].
