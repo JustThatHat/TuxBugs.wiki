@@ -1,11 +1,11 @@
 TuxBugs currently contains the following commands:  
-* /bug - Displays default message based on permissions  
-* /bug report <report> - Reports a bug and saves it to bugs.yml  
-* /bug help - Displays the help message  
-* /bug list [page] [filters] - Lists current bugs  
-* /bug resolve <id> - Marks a bug as resolved  
-* /bug delete <id> - Deletes a resolved bug  
-* /bug reload - Reloads the configs  
+* `/bug` - Displays default message based on permissions  
+* `/bug report <report>` - Reports a bug and saves it to bugs.yml  
+* `/bug help` - Displays the help message  
+* `/bug list [page] [filters]` - Lists current bugs  
+* `/bug resolve <id>` - Marks a bug as resolved  
+* `/bug delete <id>` - Deletes a resolved bug  
+* `/bug reload` - Reloads the configs  
   
 ## In-depth explanations
 Now I'll go over each command in a bit more detail, explaining exactly what it does and when to use it. 
@@ -18,9 +18,9 @@ This command is very simple. If a player has the permission **tuxbugs.help**, th
     err-no-help: '&cUsage: /bug report <report>'  
   
 ### /bug report
-This command allows a player to submit a bug report. The permission is **tuxbugs.report** which is **true** by default. The syntax is as follows:  
+This command allows a player to submit a bug report. The permission is **tuxbugs.report** which is `true` by default. The syntax is as follows:  
     /bug report <report>  
-What this does is it increments the **Bug count** value in the `bugs.yml` file, then adds the reported bug to the file along with the username of the player that reported it, whether or not the bug is resolved and the current server time, the format for which is configurable in the `config.yml` file. By default the file looks like this:  
+What this does is it increments the `Bug count` value in the `bugs.yml` file, then adds the reported bug to the file along with the username of the player that reported it, whether or not the bug is resolved and the current server time, the format for which is configurable in the `config.yml` file. By default the file looks like this:  
 ``````````
 # Storage for bug reports. DO NOT TOUCH the Bug count unless advised.
 Bug count: 0
@@ -51,4 +51,30 @@ This is one of the most complex commands in the plugin. It sounds simple, right?
 ``````````
 /bug list [page] [filters]
 ``````````
-`[page]` is an obvious one. It determines the page of bugs shown to the player. `[filters]`, on the other hand, is a little more complicated. This feature allows players to only see bugs submitted by a certain player, or at a certain time, or only show bug reports that have/haven't been resolved. The filters are used as follows
+`[page]` is an obvious one. It determines the page of bugs shown to the player. `[filters]`, on the other hand, is a little more complicated. This feature allows players to only see bugs submitted by a certain player, or at a certain time, or only show bug reports that have/haven't been resolved. The filters are as follows:
+* `p:<player>` - Only displays bugs reported by a specific player.
+* `r:<true/false>` - Only shows bugs that have/haven't been marked as resolved.
+* `t:<server time>` - Shows bugs submitted at a certain time.  
+Note: if you wish to use the `t:` parameter, it is recommended to set the `time-format` in `config.yml` to `dd/MM/yyyy` (or `MM/dd/yyyy` for you Americans).  
+``````````
+# Date and time format for bug reports, e.g. "dd/MM/yyyy HH:mm:ss"
+# It's recommended to set this to just the date if you plan on using the t: parameter in /bug list
+time-format: 'dd/MM/yyyy HH:mm:ss'
+``````````  
+  
+### /bug resolve
+This command will allow any player with the permission **tuxbugs.resolve** to set a bug's `Resolved` boolean to `true` in the `bugs.yml` file. The usage is:  
+``````````
+/bug resolve <id>
+``````````
+where `<id>` is the numerical ID of the bug the player wishes to mark as resolved.  
+  
+### /bug delete
+This command operates in almost exactly the same way as the `/bug report` command. If a player has the **tuxbugs.delete** permission, they will be able to delete any command that has been marked as `Resolved: true`. Usage is also very similar:  
+``````````
+/bug delete <id>
+``````````
+Not much to it.  
+  
+### /bug reload
+Again, not much to this command. It will allow anyone with the permission **tuxbugs.reload** to reload all configuration files. There is no special syntax.
